@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Mediul virtual
+venv/
+.venv/
+env/
+.env
+
+# Baza de date locala
+db.sqlite3
+
+# Fisiere sistem / IDE
+.DS_Store
+.vscode/
