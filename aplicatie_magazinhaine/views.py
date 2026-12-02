@@ -126,14 +126,49 @@ def info_server(request):
     """
     return HttpResponse(html_content)
 
-def log_view(request): # lab2 - pct 1
+def log_view(request):
     _creeaza_accesare(request)
 
     param_ultimele = request.GET.get("ultimele")
+    param_accesari = request.GET.get("accesari")
+    lista_iduri_raw = request.GET.getlist("iduri")
+    param_dubluri = request.GET.get("dubluri", "false").strip().lower()
+    permite_dubluri = param_dubluri == "true"
+
     accesari_de_afisat = ISTORIC_ACCESARI
     mesaj_eroare = None
 
-    if param_ultimele is not None:
+    if lista_iduri_raw:
+        iduri_cerute = []
+        for bucata in lista_iduri_raw:
+            for element in bucata.split(","):
+                element = element.strip()
+                if not element:
+                    continue
+                try:
+                    iduri_cerute.append(int(element))
+                except ValueError:
+                    return HttpResponse(
+                        "Eroare: parametrul 'iduri' trebuie sa contina doar valori numerice intregi.",
+                        status=400,
+                    )
+
+        if not permite_dubluri:
+            iduri_unice = []
+            vazute = set()
+            for id_val in iduri_cerute:
+                if id_val not in vazute:
+                    vazute.add(id_val)
+                    iduri_unice.append(id_val)
+            iduri_cerute = iduri_unice
+
+        accesari_dupa_id = {acc.id: acc for acc in ISTORIC_ACCESARI}
+        accesari_de_afisat = [
+            accesari_dupa_id[id_val]
+            for id_val in iduri_cerute
+            if id_val in accesari_dupa_id
+        ]
+    elif param_ultimele is not None:
         try:
             n = int(param_ultimele)
             if n < 0:
@@ -154,6 +189,15 @@ def log_view(request): # lab2 - pct 1
         else:
             accesari_de_afisat = ISTORIC_ACCESARI[-n:] if n > 0 else []
 
+    sectiune_nr_accesari = ""
+    if param_accesari == "nr":
+        sectiune_nr_accesari = f"""
+            <section>
+                <h2>Număr total de accesări</h2>
+                <p>Numar accesari de la pornirea serverului: {len(ISTORIC_ACCESARI)}</p>
+            </section>
+        """
+
     elemente_lista = "".join(f"<li>{acc}</li>" for acc in accesari_de_afisat)
     html_eroare = f"<p><strong>{mesaj_eroare}</strong></p>" if mesaj_eroare else ""
 
@@ -168,6 +212,7 @@ def log_view(request): # lab2 - pct 1
                 {elemente_lista}
             </ul>
             {html_eroare}
+            {sectiune_nr_accesari}
         </body>
     </html>
     """
