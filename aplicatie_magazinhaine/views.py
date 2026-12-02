@@ -126,7 +126,7 @@ def info_server(request):
     """
     return HttpResponse(html_content)
 
-def log_view(request):
+def log_view(request): #lab2 - pct 1, 2
     _creeaza_accesare(request)
 
     param_ultimele = request.GET.get("ultimele")
@@ -198,6 +198,39 @@ def log_view(request):
             </section>
         """
 
+    sectiune_detalii_accesari = ""
+    if param_accesari == "detalii":
+        elemente_detalii = []
+        for acc in accesari_de_afisat:
+            dt = getattr(acc, "data", None)
+            if dt is not None:
+                try:
+                    data_text = formataza_data_ro(dt, "%d.%m.%Y")
+                except Exception:
+                    data_text = dt.strftime("%d.%m.%Y")
+                ora_text = dt.strftime("%H:%M:%S")
+                elemente_detalii.append(f"<li>Data: {data_text}, Ora: {ora_text}</li>")
+            else:
+                elemente_detalii.append(f"<li>{acc}</li>")
+        sectiune_detalii_accesari = f"""
+            <section>
+                <h2>Detalii accesări (data și ora)</h2>
+                <ul>
+                    {"".join(elemente_detalii)}
+                </ul>
+            </section>
+        """
+
+    nume_parametri = list(request.GET.keys())
+    nr_parametri = len(nume_parametri)
+    text_nume_parametri = ", ".join(nume_parametri) if nume_parametri else "niciunul"
+    sectiune_parametri = f"""
+        <section>
+            <h2>Parametri</h2>
+            <p>Număr parametri primiți: {nr_parametri}</p>
+            <p>Nume parametri: {text_nume_parametri}</p>
+        </section>
+    """
     elemente_lista = "".join(f"<li>{acc}</li>" for acc in accesari_de_afisat)
     html_eroare = f"<p><strong>{mesaj_eroare}</strong></p>" if mesaj_eroare else ""
 
@@ -213,6 +246,8 @@ def log_view(request):
             </ul>
             {html_eroare}
             {sectiune_nr_accesari}
+            {sectiune_detalii_accesari}
+            {sectiune_parametri}
         </body>
     </html>
     """
