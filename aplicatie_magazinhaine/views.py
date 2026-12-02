@@ -75,6 +75,7 @@ class Accesare:
             f"calculeaza_data: {self.calculeaza_data()}, "
             f"lista_parametri: {self.lista_parametri()}"
         )
+ISTORIC_ACCESARI = [] #lab 2 - pct 1
 
 
 def _creeaza_accesare(request):
@@ -82,6 +83,7 @@ def _creeaza_accesare(request):
     url_complet = request.build_absolute_uri()
     params = request.GET.dict()
     accesare = Accesare(ip_client=ip, url=url_complet, parametri=params)
+    ISTORIC_ACCESARI.append(accesare)
     # pct 9 - Afisare in consola la fiecare accesare
     print(accesare)
     return accesare
@@ -119,6 +121,53 @@ def info_server(request):
             <h1>Informații despre server</h1>
             <h2>Data și ora</h2>
             {sectiune_data_ora}
+        </body>
+    </html>
+    """
+    return HttpResponse(html_content)
+
+def log_view(request): # lab2 - pct 1
+    _creeaza_accesare(request)
+
+    param_ultimele = request.GET.get("ultimele")
+    accesari_de_afisat = ISTORIC_ACCESARI
+    mesaj_eroare = None
+
+    if param_ultimele is not None:
+        try:
+            n = int(param_ultimele)
+            if n < 0:
+                return HttpResponse(
+                    "Eroare: parametrul 'ultimele' trebuie sa fie un numar intreg pozitiv.",
+                    status=400,
+                )
+        except ValueError:
+            return HttpResponse(
+                "Eroare: parametrul 'ultimele' trebuie sa fie o valoare numerica intreaga.",
+                status=400,
+            )
+
+        k = len(ISTORIC_ACCESARI)
+        if n > k:
+            accesari_de_afisat = ISTORIC_ACCESARI
+            mesaj_eroare = f"Exista doar {k} accesari fata de {n} accesari cerute"
+        else:
+            accesari_de_afisat = ISTORIC_ACCESARI[-n:] if n > 0 else []
+
+    elemente_lista = "".join(f"<li>{acc}</li>" for acc in accesari_de_afisat)
+    html_eroare = f"<p><strong>{mesaj_eroare}</strong></p>" if mesaj_eroare else ""
+
+    html_content = f"""
+    <html>
+        <head>
+            <title>Jurnal accesări</title>
+        </head>
+        <body>
+            <h1>Jurnal accesări</h1>
+            <ul>
+                {elemente_lista}
+            </ul>
+            {html_eroare}
         </body>
     </html>
     """
