@@ -2,6 +2,7 @@ from datetime import datetime
 from urllib.parse import urlparse
 from django.http import HttpResponse
 from django.shortcuts import render
+from collections import Counter
 
 
 # pct 4, pct 7 - formatare data in limba romana
@@ -13,6 +14,54 @@ LUNI_RO = [
     "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"
 ]
 
+# lab 2, pct 5
+def istoric_view(request):
+    _creeaza_accesare(request)
+    return HttpResponse(
+        "<h1>Istoric</h1>"
+        "<p>Aici se poate vizualiza istoricul magazinului Alma.</p>"
+    )
+
+
+def despre_view(request):
+    _creeaza_accesare(request)
+    return HttpResponse(
+        "<h1>Despre noi</h1>"
+        "<p>Alma creează haine din materiale naturale.</p>"
+    )
+
+
+def accesare_detaliu_view(request, id):
+    _creeaza_accesare(request)
+    id_int = int(id)
+    accesare = next((acc for acc in ISTORIC_ACCESARI if acc.id == id_int), None)
+
+    if accesare is None:
+        return HttpResponse(
+            f"<h1>Accesare negăsită</h1><p>Nu există nicio accesare cu ID-ul {id_int}.</p>",
+            status=404,
+        )
+
+    parametri_html = accesare.lista_parametri()
+    html_content = f"""
+    <html>
+        <head>
+            <title>Accesare #{accesare.id}</title>
+        </head>
+        <body>
+            <h1>Detalii accesare #{accesare.id}</h1>
+            <ul>
+                <li><strong>ID:</strong> {accesare.id}</li>
+                <li><strong>IP client:</strong> {accesare.ip_client}</li>
+                <li><strong>URL complet:</strong> {accesare.string_url()}</li>
+                <li><strong>Pagină:</strong> {accesare.pagina()}</li>
+                <li><strong>Data și ora:</strong> {accesare.calculeaza_data()}</li>
+                <li><strong>Parametri:</strong> {parametri_html}</li>
+            </ul>
+        </body>
+    </html>
+    """
+    return HttpResponse(html_content)
 
 def formataza_data_ro(data_obj, format_str="%A, %d %B %Y"):
     zi_sapt = ZILE_SAPTAMANA[data_obj.weekday()]
@@ -295,6 +344,28 @@ def log_view(request): #lab2 - pct 1, 2
     elemente_lista = "".join(f"<li>{acc}</li>" for acc in accesari_de_afisat)
     html_eroare = f"<p><strong>{mesaj_eroare}</strong></p>" if mesaj_eroare else ""
 
+# lab 2, pct 5
+    if ISTORIC_ACCESARI:
+        contor_pagini = Counter(acc.pagina() for acc in ISTORIC_ACCESARI)
+        min_count = min(contor_pagini.values())
+        max_count = max(contor_pagini.values())
+        pagini_min = ", ".join(f"{p} ({c})" for p, c in contor_pagini.items() if c == min_count)
+        pagini_max = ", ".join(f"{p} ({c})" for p, c in contor_pagini.items() if c == max_count)
+        sectiune_statistici_pagini = f"""
+            <section>
+                <h2>Statistici pagini</h2>
+                <p>Cea mai puțin accesată pagină: {pagini_min}</p>
+                <p>Cea mai mult accesată pagină: {pagini_max}</p>
+            </section>
+        """
+    else:
+        sectiune_statistici_pagini = """
+            <section>
+                <h2>Statistici pagini</h2>
+                <p>Nu există accesări înregistrate.</p>
+            </section>
+        """
+
     html_content = f"""
     <html>
         <head>
@@ -310,6 +381,7 @@ def log_view(request): #lab2 - pct 1, 2
             {sectiune_detalii_accesari}
             {sectiune_parametri}
             {sectiune_tabel_accesari}
+            {sectiune_statistici_pagini}
         </body>
     </html>
     """
