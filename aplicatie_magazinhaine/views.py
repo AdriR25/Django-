@@ -231,6 +231,67 @@ def log_view(request): #lab2 - pct 1, 2
             <p>Nume parametri: {text_nume_parametri}</p>
         </section>
     """
+    
+    param_tabel = request.GET.get("tabel") #lab 2, ex 4 - tabel
+    sectiune_tabel_accesari = ""
+
+    if param_tabel is not None:
+        mapare_proprietati = {
+            "id": ("ID", "id", False),
+            "ip": ("IP", "ip_client", False),
+            "ip_client": ("IP", "ip_client", False),
+            "url": ("URL", "string_url", True),
+            "string_url": ("URL", "string_url", True),
+            "pagina": ("Pagină", "pagina", True),
+            "data": ("Data", "calculeaza_data", True),
+            "calculeaza_data": ("Data", "calculeaza_data", True),
+            "parametri": ("Parametri", "lista_parametri", True),
+            "lista_parametri": ("Parametri", "lista_parametri", True),
+        }
+        toate_coloanele = ["id", "ip", "url", "pagina", "data", "parametri"]
+
+        if param_tabel.strip().lower() == "tot":
+            coloane_cerute = toate_coloanele
+        else:
+            coloane_cerute = [
+                col.strip().lower()
+                for col in param_tabel.split(",")
+                if col.strip()
+            ]
+            coloane_invalide = [c for c in coloane_cerute if c not in mapare_proprietati]
+            if coloane_invalide:
+                return HttpResponse(
+                    f"Eroare: proprietati invalide in parametrul 'tabel': {', '.join(coloane_invalide)}.",
+                    status=400,
+                )
+
+        antet_tabel = "".join(
+            f"<th>{mapare_proprietati[col][0]}</th>" for col in coloane_cerute
+        )
+        randuri_tabel = []
+        for acc in accesari_de_afisat:
+            celule = []
+            for col in coloane_cerute:
+                _, attr_name, este_metoda = mapare_proprietati[col]
+                valoare = getattr(acc, attr_name, "")
+                if este_metoda and callable(valoare):
+                    valoare = valoare()
+                celule.append(f"<td>{valoare}</td>")
+            randuri_tabel.append(f"<tr>{''.join(celule)}</tr>")
+
+        sectiune_tabel_accesari = f"""
+            <section>
+                <h2>Tabel accesări</h2>
+                <table border="1" cellpadding="6" cellspacing="0">
+                    <thead>
+                        <tr>{antet_tabel}</tr>
+                    </thead>
+                    <tbody>
+                        {"".join(randuri_tabel)}
+                    </tbody>
+                </table>
+            </section>
+        """
     elemente_lista = "".join(f"<li>{acc}</li>" for acc in accesari_de_afisat)
     html_eroare = f"<p><strong>{mesaj_eroare}</strong></p>" if mesaj_eroare else ""
 
@@ -248,6 +309,7 @@ def log_view(request): #lab2 - pct 1, 2
             {sectiune_nr_accesari}
             {sectiune_detalii_accesari}
             {sectiune_parametri}
+            {sectiune_tabel_accesari}
         </body>
     </html>
     """
