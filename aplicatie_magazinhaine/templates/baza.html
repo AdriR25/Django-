@@ -8,25 +8,44 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <header id="top-header">
-        <div class="brand">
-            <a href="{% url 'index' %}">Alma</a>
-        </div>
+<header>
+    <a href="{% url 'index' %}">Alma</a>
 
-        <nav aria-label="Navigare principală">
-            <ul>
-                <li><a href="{% url 'index' %}">Acasă</a></li>
-                <li><a href="{% url 'despre' %}">Despre</a></li>
-                <li><a href="/colaboratori/">Colaboratori</a></li>
-                <li><a href="{% url 'istoric' %}">Istoric</a></li>
-                <li><a href="/produse/">Produse</a></li>
-                <li><a href="/contact/">Contact</a></li>
-                <li><a href="/cos_virtual/">Coș virtual</a></li>
-            </ul>
-        </nav>
+    <nav aria-label="Meniu principal">
+        <ul class="meniu">
+            <li>
+                <a href="{% url 'index' %}">Acasa</a>
+                <ul class="submeniu">
+                    <li class="are-submeniu">
+                        <a href="{% url 'pagina_principala' %}">Pagina principala</a>
+                        <ul class="submeniu submeniu-nivel-2">
+                            <li><a href="{% url 'pagina_principala' %}#orar-lucru">Orar de lucru</a></li>
+                            <li><a href="{% url 'pagina_principala' %}#promotii-curente">Promotii curente</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
 
-        {% block header_extra %}{% endblock %}
-    </header>
+            <li>
+                <a href="{% url 'produse' %}">Magazin</a>
+                <ul class="submeniu">
+                    <li><a href="{% url 'produse' %}">Produse</a></li>
+                    <li><a href="{% url 'cos_virtual' %}">Cos virtual</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="{% url 'despre' %}">Despre</a>
+                <ul class="submeniu">
+                    <li><a href="{% url 'despre' %}">Despre</a></li>
+                    <li><a href="{% url 'istoric' %}">Istoric</a></li>
+                    <li><a href="{% url 'colaboratori' %}">Colaboratori</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+</header>
 
     <main id="main-content">
         {% block content %}{% endblock %}

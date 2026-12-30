@@ -39,6 +39,10 @@ def despre_view(request):
     _creeaza_accesare(request)
     return render(request, "despre.html")
 
+def pagina_principala_view(request):
+    _creeaza_accesare(request)
+    return render(request, "pagina_principala.html")
+
 
 def accesare_detaliu_view(request, id):
     _creeaza_accesare(request)
