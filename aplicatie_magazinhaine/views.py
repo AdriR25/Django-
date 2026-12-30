@@ -17,18 +17,27 @@ LUNI_RO = [
 # lab 2, pct 5
 def istoric_view(request):
     _creeaza_accesare(request)
-    return HttpResponse(
-        "<h1>Istoric</h1>"
-        "<p>Aici se poate vizualiza istoricul magazinului Alma.</p>"
-    )
+    return render(request, "istoric.html")
 
+def colaboratori_view(request):
+    _creeaza_accesare(request)
+    return render(request, "colaboratori.html")
+
+def produse_view(request):
+    _creeaza_accesare(request)
+    return render(request, "produse.html")
+
+def contact_view(request):
+    _creeaza_accesare(request)
+    return render(request, "contact.html")
+
+def cos_virtual_view(request):
+    _creeaza_accesare(request)
+    return render(request, "cos_virtual.html")
 
 def despre_view(request):
     _creeaza_accesare(request)
-    return HttpResponse(
-        "<h1>Despre noi</h1>"
-        "<p>Alma creează haine din materiale naturale.</p>"
-    )
+    return render(request, "despre.html")
 
 
 def accesare_detaliu_view(request, id):
@@ -141,12 +150,7 @@ def _creeaza_accesare(request):
 # pct 3 & pct 5 & pct 9 - Pagina principala
 def index(request):
     _creeaza_accesare(request)
-    return HttpResponse(
-        "Alma este un magazin de haine online, create din materiale naturale de croitori talentati. "
-        "Acesta contine o gama larga de produse pentru femei, precum bluze, rochii, fuste, pantaloni si pantofi. "
-        "Cumparatorul se va putea loga pe site si plasa o comanda, produsele pot fi adaugate in cos, "
-        "iar filtrarea si selectia produselor se pot realiza pe baza criteriilor alese."
-    )
+    return render(request, "index.html")
 
 
 def functie(request):

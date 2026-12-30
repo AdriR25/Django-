@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Alma — Magazin haine din materiale naturale{% endblock %}</title>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header id="top-header">
+        <div class="brand">
+            <a href="{% url 'index' %}">Alma</a>
+        </div>
+
+        <nav aria-label="Navigare principală">
+            <ul>
+                <li><a href="{% url 'index' %}">Acasă</a></li>
+                <li><a href="{% url 'despre' %}">Despre</a></li>
+                <li><a href="/colaboratori/">Colaboratori</a></li>
+                <li><a href="{% url 'istoric' %}">Istoric</a></li>
+                <li><a href="/produse/">Produse</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/cos_virtual/">Coș virtual</a></li>
+            </ul>
+        </nav>
+
+        {% block header_extra %}{% endblock %}
+    </header>
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer id="site-footer">
+        <div class="footer-info">
+            <p><strong>Alma</strong> — Magazin online de haine pentru femei, realizate din materiale naturale, în colaborare cu artizani locali și internaționali.</p>
+        </div>
+
+        <nav aria-label="Linkuri utile">
+            <ul>
+                <li><a href="{% url 'index' %}">Pagina principala</a></li>
+                <li><a href="{% url 'despre' %}">Despre</a></li>
+                <li><a href="/colaboratori/">Colaboratori</a></li>
+                <li><a href="{% url 'istoric' %}">Istoric</a></li>
+                <li><a href="/produse/">Produse</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/cos_virtual/">Cos virtual</a></li>
+            </ul>
+        </nav>
+
+        <div class="footer-meta">
+            <p>{% block footer_copy %}&copy; Alma. Toate drepturile rezervate.{% endblock %}</p>
+        </div>
+
+        {% block extra_js %}{% endblock %}
+    </footer>
+</body>
+</html>

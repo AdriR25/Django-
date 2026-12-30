@@ -1,0 +1,57 @@
+{% extends "baza.html" %}
+
+{% block title %}Alma - Pagina principala{% endblock %}
+
+{% block content %}
+    <section id="prezentare-brand">
+        <h1>Prezentare brand</h1>
+        <p>
+            Magazin online de haine pentru femei, realizate din materiale naturale,
+            in colaborare cu artizani locali si internationali, cu croiala artizanala
+            si atentie la detalii.
+        </p>
+    </section>
+
+    <section id="oferte-speciale-alma">
+        <h2>Oferte speciale</h2>
+        <p>
+            Produse selectate care au oferte speciale si reduceri sezoniere in
+            magazinul Alma.
+        </p>
+        <ul>
+            <li>Bluza din in natural - reducere 15%</li>
+            <li>Rochie midi croiala artizanala - reducere 20%</li>
+            <li>Pantofi din piele - oferta pachet</li>
+        </ul>
+        <a href="{% url 'produse' %}">Vezi toate produsele</a>
+    </section>
+
+    <section id="haine-pe-comanda-alma">
+        <h2>Haine pe comanda</h2>
+        <p>
+            Ai posibilitatea de a-ti personaliza hainele, in functie de stilul
+            tau, masuri si preferintele de material.
+        </p>
+        <a href="{% url 'contact' %}">Solicita o comanda personalizata</a>
+    </section>
+
+    <section id="categorii">
+        <h2>Categorii</h2>
+        <ul>
+            <li>Bluze</li>
+            <li>Rochii</li>
+            <li>Fuste</li>
+            <li>Pantaloni</li>
+            <li>Pantofi</li>
+        </ul>
+    </section>
+
+    <section id="beneficii">
+        <h2>Beneficii</h2>
+        <ul>
+            <li>Materiale naturale atent selectionate si durabile.</li>
+            <li>Oferte sezoniere, discount-uri dedicate si editii limitate.</li>
+            <li>Selectie pe criterii, cont de cumparator, cos virtual si plasare facila a comenzii.</li>
+        </ul>
+    </section>
+{% endblock %}

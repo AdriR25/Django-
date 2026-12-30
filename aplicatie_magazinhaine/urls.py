@@ -10,4 +10,8 @@ urlpatterns = [
     path("istoric/", views.istoric_view, name="istoric"),
     path("despre/", views.despre_view, name="despre"),
     re_path(r"^accesare(?P<id>\d+)/?$", views.accesare_detaliu_view, name="accesare_detaliu"),
+    path("colaboratori/", views.colaboratori_view, name="colaboratori"),
+    path("produse/", views.produse_view, name="produse"),
+    path("contact/", views.contact_view, name="contact"),
+    path("cos_virtual/", views.cos_virtual_view, name="cos_virtual"),
 ]
