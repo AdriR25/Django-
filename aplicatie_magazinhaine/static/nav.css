@@ -1,0 +1,181 @@
+/* Stil general si fundal Alma (fara diacritice) */
+:root {
+    --alma-bg: #f7f4ef;
+    --alma-surface: #ffffff;
+    --alma-text: #22201e;
+    --alma-muted: #5d5751;
+    --alma-accent: #6b4e3d;
+    --alma-border: #dfd7cd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--alma-text);
+    background-color: var(--alma-bg);
+    background-image:
+        linear-gradient(rgba(247, 244, 239, 0.92), rgba(247, 244, 239, 0.92)),
+        url("../images/fundal-alma.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    line-height: 1.6;
+}
+
+/* Header si meniu derulant pe 2 niveluri */
+.site-header {
+    background-color: var(--alma-surface);
+    border-bottom: 1px solid var(--alma-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand-link {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--alma-accent);
+}
+
+.meniu,
+.meniu .submeniu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.meniu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.meniu > li {
+    position: relative;
+}
+
+.meniu a {
+    display: block;
+    padding: 10px 14px;
+    color: var(--alma-text);
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.meniu a:hover,
+.meniu a:focus-visible {
+    background-color: var(--alma-bg);
+    color: var(--alma-accent);
+}
+
+/* Submeniuri derulante */
+.meniu .submeniu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background-color: var(--alma-surface);
+    border: 1px solid var(--alma-border);
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 10px 24px rgba(34, 32, 30, 0.1);
+    z-index: 200;
+}
+
+.meniu .submeniu-nivel-2 {
+    top: 0;
+    left: 100%;
+    margin-left: 4px;
+}
+
+.meniu li:hover > .submeniu,
+.meniu li:focus-within > .submeniu {
+    display: block;
+}
+
+/* Continut principal si sectiuni */
+main {
+    max-width: 1140px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+main section {
+    background-color: var(--alma-surface);
+    border: 1px solid var(--alma-border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    scroll-margin-top: 84px;
+}
+
+main h1,
+main h2 {
+    margin-top: 0;
+    color: var(--alma-accent);
+}
+
+/* Footer */
+footer {
+    max-width: 1140px;
+    margin: 40px auto 24px;
+    padding: 18px 24px;
+    color: var(--alma-muted);
+    border-top: 1px solid var(--alma-border);
+    font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px;
+    }
+
+    .meniu {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .meniu .submeniu,
+    .meniu .submeniu-nivel-2 {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--alma-border);
+        border-radius: 0;
+        margin: 4px 0 8px 14px;
+        padding: 2px 0 2px 10px;
+        min-width: 0;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 16px;
+    }
+
+    main section {
+        padding: 18px;
+        scroll-margin-top: 24px;
+    }
+}

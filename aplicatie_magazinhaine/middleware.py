@@ -13,3 +13,5 @@ class ObtineIPMiddleware:
         request.ip_client = ip
         response = self.get_response(request)
         return response
+    
+    

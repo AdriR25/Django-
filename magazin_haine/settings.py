@@ -63,6 +63,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'aplicatie_magazinhaine.context_processors.date_firma_context',
             ],
         },
     },
@@ -126,4 +127,13 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+DATE_FIRMA = {
+    "nume": "Alma",
+    "an_infiintare": 2024,
+    "telefon": "+40 721 000 000",
+    "adresa_sediu": "Strada Exemplu nr. 10, Bucuresti",
+    "distribuitori": "Sameday, DHL, Cargus",
+    "fabrica_colaboratoare": "Impex Romania SRL",
 }
