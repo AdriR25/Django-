@@ -1,0 +1,9 @@
+{% extends "baza.html" %}
+
+{% block title %}Informatii despre server - Alma{% endblock %}
+
+{% block content %}
+    <h1>Informatii despre server</h1>
+    <h2>Data si ora</h2>
+    {{ sectiune_data_ora|safe }}
+{% endblock %}

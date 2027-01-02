@@ -144,6 +144,28 @@ footer {
     font-size: 0.95rem;
 }
 
+/* Imagini de sine statatoare aliniate cu blocurile din main */
+img.img_pp,
+img.img_despre {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 21 / 9;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    margin: 0 auto 0;
+}
+
+/* Sectiunea imediat urmatoare imaginii: colturi de 90° sus, rotunjite jos */
+img.img_pp + #descriere-alma,
+img.img_despre + #povestea-si-filosofia-alma {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-top: 0;
+}
+
 /* Responsive */
 @media (max-width: 860px) {
     .header-inner {

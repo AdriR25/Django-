@@ -1,0 +1,75 @@
+{% extends "baza.html" %}
+
+{% block title %}Jurnal accesari - Alma{% endblock %}
+
+{% block content %}
+    <h1>Jurnal accesari</h1>
+
+    <ul>
+        {% for acc in accesari_de_afisat %}
+            <li>{{ acc }}</li>
+        {% endfor %}
+    </ul>
+
+    {% if mesaj_eroare %}
+        <p><strong>{{ mesaj_eroare }}</strong></p>
+    {% endif %}
+
+    {% if afiseaza_nr_accesari %}
+        <section>
+            <h2>Numar total de accesari</h2>
+            <p>Numar accesari de la pornirea serverului: {{ total_accesari }}</p>
+        </section>
+    {% endif %}
+
+    {% if detalii_accesari %}
+        <section>
+            <h2>Detalii accesari (data si ora)</h2>
+            <ul>
+                {% for item in detalii_accesari %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    <section>
+        <h2>Parametri</h2>
+        <p>Numar parametri primiti: {{ nr_parametri }}</p>
+        <p>Nume parametri: {{ text_nume_parametri }}</p>
+    </section>
+
+    {% if afiseaza_tabel %}
+        <section>
+            <h2>Tabel accesari</h2>
+            <table border="1" cellpadding="6" cellspacing="0">
+                <thead>
+                    <tr>
+                        {% for col in tabel_antet %}
+                            <th>{{ col }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rand in tabel_randuri %}
+                        <tr>
+                            {% for celula in rand %}
+                                <td>{{ celula }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    {% endif %}
+
+    <section>
+        <h2>Statistici pagini</h2>
+        {% if statistici_pagini.are_date %}
+            <p>Cea mai putin accesata pagina: {{ statistici_pagini.pagini_min }}</p>
+            <p>Cea mai mult accesata pagina: {{ statistici_pagini.pagini_max }}</p>
+        {% else %}
+            <p>Nu exista accesari inregistrate.</p>
+        {% endif %}
+    </section>
+{% endblock %}

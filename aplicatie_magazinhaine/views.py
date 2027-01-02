@@ -169,21 +169,15 @@ def info_server(request):
     param_data = request.GET.get("data", "")
     sectiune_data_ora = accesare.calculeaza_data(param_data)
 
-    html_content = f"""
-    <html>
-        <head>
-            <title>Informații despre server</title>
-        </head>
-        <body>
-            <h1>Informații despre server</h1>
-            <h2>Data și ora</h2>
-            {sectiune_data_ora}
-        </body>
-    </html>
-    """
-    return HttpResponse(html_content)
+    return render(
+        request,
+        "info.html",
+        {
+            "sectiune_data_ora": sectiune_data_ora,
+        },
+    )
 
-def log_view(request): #lab2 - pct 1, 2
+def log_view(request):  # lab2 - pct 1, 2
     _creeaza_accesare(request)
 
     param_ultimele = request.GET.get("ultimele")
@@ -246,18 +240,8 @@ def log_view(request): #lab2 - pct 1, 2
         else:
             accesari_de_afisat = ISTORIC_ACCESARI[-n:] if n > 0 else []
 
-    sectiune_nr_accesari = ""
-    if param_accesari == "nr":
-        sectiune_nr_accesari = f"""
-            <section>
-                <h2>Număr total de accesări</h2>
-                <p>Numar accesari de la pornirea serverului: {len(ISTORIC_ACCESARI)}</p>
-            </section>
-        """
-
-    sectiune_detalii_accesari = ""
+    detalii_accesari = []
     if param_accesari == "detalii":
-        elemente_detalii = []
         for acc in accesari_de_afisat:
             dt = getattr(acc, "data", None)
             if dt is not None:
@@ -266,31 +250,17 @@ def log_view(request): #lab2 - pct 1, 2
                 except Exception:
                     data_text = dt.strftime("%d.%m.%Y")
                 ora_text = dt.strftime("%H:%M:%S")
-                elemente_detalii.append(f"<li>Data: {data_text}, Ora: {ora_text}</li>")
+                detalii_accesari.append(f"Data: {data_text}, Ora: {ora_text}")
             else:
-                elemente_detalii.append(f"<li>{acc}</li>")
-        sectiune_detalii_accesari = f"""
-            <section>
-                <h2>Detalii accesări (data și ora)</h2>
-                <ul>
-                    {"".join(elemente_detalii)}
-                </ul>
-            </section>
-        """
+                detalii_accesari.append(str(acc))
 
     nume_parametri = list(request.GET.keys())
     nr_parametri = len(nume_parametri)
     text_nume_parametri = ", ".join(nume_parametri) if nume_parametri else "niciunul"
-    sectiune_parametri = f"""
-        <section>
-            <h2>Parametri</h2>
-            <p>Număr parametri primiți: {nr_parametri}</p>
-            <p>Nume parametri: {text_nume_parametri}</p>
-        </section>
-    """
-    
-    param_tabel = request.GET.get("tabel") #lab 2, ex 4 - tabel
-    sectiune_tabel_accesari = ""
+
+    param_tabel = request.GET.get("tabel")  # lab 2, ex 4 - tabel
+    tabel_antet = []
+    tabel_randuri = []
 
     if param_tabel is not None:
         mapare_proprietati = {
@@ -299,7 +269,7 @@ def log_view(request): #lab2 - pct 1, 2
             "ip_client": ("IP", "ip_client", False),
             "url": ("URL", "string_url", True),
             "string_url": ("URL", "string_url", True),
-            "pagina": ("Pagină", "pagina", True),
+            "pagina": ("Pagina", "pagina", True),
             "data": ("Data", "calculeaza_data", True),
             "calculeaza_data": ("Data", "calculeaza_data", True),
             "parametri": ("Parametri", "lista_parametri", True),
@@ -322,10 +292,7 @@ def log_view(request): #lab2 - pct 1, 2
                     status=400,
                 )
 
-        antet_tabel = "".join(
-            f"<th>{mapare_proprietati[col][0]}</th>" for col in coloane_cerute
-        )
-        randuri_tabel = []
+        tabel_antet = [mapare_proprietati[col][0] for col in coloane_cerute]
         for acc in accesari_de_afisat:
             celule = []
             for col in coloane_cerute:
@@ -333,64 +300,38 @@ def log_view(request): #lab2 - pct 1, 2
                 valoare = getattr(acc, attr_name, "")
                 if este_metoda and callable(valoare):
                     valoare = valoare()
-                celule.append(f"<td>{valoare}</td>")
-            randuri_tabel.append(f"<tr>{''.join(celule)}</tr>")
+                celule.append(valoare)
+            tabel_randuri.append(celule)
 
-        sectiune_tabel_accesari = f"""
-            <section>
-                <h2>Tabel accesări</h2>
-                <table border="1" cellpadding="6" cellspacing="0">
-                    <thead>
-                        <tr>{antet_tabel}</tr>
-                    </thead>
-                    <tbody>
-                        {"".join(randuri_tabel)}
-                    </tbody>
-                </table>
-            </section>
-        """
-    elemente_lista = "".join(f"<li>{acc}</li>" for acc in accesari_de_afisat)
-    html_eroare = f"<p><strong>{mesaj_eroare}</strong></p>" if mesaj_eroare else ""
-
-# lab 2, pct 5
+    # lab 2, pct 5
     if ISTORIC_ACCESARI:
         contor_pagini = Counter(acc.pagina() for acc in ISTORIC_ACCESARI)
         min_count = min(contor_pagini.values())
         max_count = max(contor_pagini.values())
         pagini_min = ", ".join(f"{p} ({c})" for p, c in contor_pagini.items() if c == min_count)
         pagini_max = ", ".join(f"{p} ({c})" for p, c in contor_pagini.items() if c == max_count)
-        sectiune_statistici_pagini = f"""
-            <section>
-                <h2>Statistici pagini</h2>
-                <p>Cea mai puțin accesată pagină: {pagini_min}</p>
-                <p>Cea mai mult accesată pagină: {pagini_max}</p>
-            </section>
-        """
+        statistici_pagini = {
+            "are_date": True,
+            "pagini_min": pagini_min,
+            "pagini_max": pagini_max,
+        }
     else:
-        sectiune_statistici_pagini = """
-            <section>
-                <h2>Statistici pagini</h2>
-                <p>Nu există accesări înregistrate.</p>
-            </section>
-        """
+        statistici_pagini = {"are_date": False}
 
-    html_content = f"""
-    <html>
-        <head>
-            <title>Jurnal accesări</title>
-        </head>
-        <body>
-            <h1>Jurnal accesări</h1>
-            <ul>
-                {elemente_lista}
-            </ul>
-            {html_eroare}
-            {sectiune_nr_accesari}
-            {sectiune_detalii_accesari}
-            {sectiune_parametri}
-            {sectiune_tabel_accesari}
-            {sectiune_statistici_pagini}
-        </body>
-    </html>
-    """
-    return HttpResponse(html_content)
+    return render(
+        request,
+        "log.html",
+        {
+            "accesari_de_afisat": accesari_de_afisat,
+            "mesaj_eroare": mesaj_eroare,
+            "afiseaza_nr_accesari": param_accesari == "nr",
+            "total_accesari": len(ISTORIC_ACCESARI),
+            "detalii_accesari": detalii_accesari,
+            "nr_parametri": nr_parametri,
+            "text_nume_parametri": text_nume_parametri,
+            "afiseaza_tabel": param_tabel is not None,
+            "tabel_antet": tabel_antet,
+            "tabel_randuri": tabel_randuri,
+            "statistici_pagini": statistici_pagini,
+        },
+    )
