@@ -16,24 +16,20 @@ LUNI_RO = [
 
 # lab 2, pct 5
 def istoric_view(request):
-    _creeaza_accesare(request)
-    return render(request, "istoric.html")
+    return render(request, "in_lucru.html")
 
 def colaboratori_view(request):
-    _creeaza_accesare(request)
-    return render(request, "colaboratori.html")
+    return render(request, "in_lucru.html")
 
 def produse_view(request):
     _creeaza_accesare(request)
     return render(request, "produse.html")
 
 def contact_view(request):
-    _creeaza_accesare(request)
-    return render(request, "contact.html")
+    return render(request, "in_lucru.html")
 
 def cos_virtual_view(request):
-    _creeaza_accesare(request)
-    return render(request, "cos_virtual.html")
+    return render(request, "in_lucru.html")
 
 def despre_view(request):
     _creeaza_accesare(request)
