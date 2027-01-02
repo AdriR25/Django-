@@ -43,6 +43,9 @@ def pagina_principala_view(request):
     _creeaza_accesare(request)
     return render(request, "pagina_principala.html")
 
+def in_lucru(request):
+    return render(request, "in_lucru.html")
+
 
 def accesare_detaliu_view(request, id):
     _creeaza_accesare(request)

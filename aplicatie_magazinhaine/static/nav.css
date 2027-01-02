@@ -1,4 +1,4 @@
-/* Stil general si fundal Alma (fara diacritice) */
+
 :root {
     --alma-bg: #f7f4ef;
     --alma-surface: #ffffff;
@@ -26,7 +26,7 @@ body {
     line-height: 1.6;
 }
 
-/* Header si meniu derulant pe 2 niveluri */
+
 .site-header {
     background-color: var(--alma-surface);
     border-bottom: 1px solid var(--alma-border);
@@ -86,7 +86,7 @@ body {
     color: var(--alma-accent);
 }
 
-/* Submeniuri derulante */
+
 .meniu .submeniu {
     display: none;
     position: absolute;
@@ -112,7 +112,7 @@ body {
     display: block;
 }
 
-/* Continut principal si sectiuni */
+
 main {
     max-width: 1140px;
     margin: 32px auto;
@@ -134,7 +134,6 @@ main h2 {
     color: var(--alma-accent);
 }
 
-/* Footer */
 footer {
     max-width: 1140px;
     margin: 40px auto 24px;
@@ -144,7 +143,6 @@ footer {
     font-size: 0.95rem;
 }
 
-/* Imagini de sine statatoare aliniate cu blocurile din main */
 img.img_pp,
 img.img_despre {
     display: block;
@@ -158,7 +156,7 @@ img.img_despre {
     margin: 0 auto 0;
 }
 
-/* Sectiunea imediat urmatoare imaginii: colturi de 90° sus, rotunjite jos */
+
 img.img_pp + #descriere-alma,
 img.img_despre + #povestea-si-filosofia-alma {
     border-top-left-radius: 0;
@@ -166,7 +164,7 @@ img.img_despre + #povestea-si-filosofia-alma {
     margin-top: 0;
 }
 
-/* Responsive */
+
 @media (max-width: 860px) {
     .header-inner {
         flex-direction: column;
